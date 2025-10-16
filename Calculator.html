@@ -1,0 +1,94 @@
+<html>
+<head>
+    <title>Time Calculator</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f5f5f5; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+        }
+        .calculator {
+            background: #ffffff; 
+            padding: 25px; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        h1 {
+            text-align: center; 
+            color: #ff8c00;
+        }
+        input[type="date"] {
+            width: 100%; 
+            padding: 8px; 
+            margin: 10px 0; 
+            border-radius: 6px; 
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%; 
+            padding: 10px; 
+            margin-top: 10px; 
+            background: #ffd700; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: bold;
+        }
+        button:hover { background: #ffc107; }
+        #result {
+            margin-top: 20px; 
+            padding: 10px; 
+            background: #f9f9f9; 
+            border-radius: 6px; 
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h1>Time Calculator</h1>
+    
+    <label>Start Date:</label>
+    <input type="date" id="date1">
+    
+    <label>End Date:</label>
+    <input type="date" id="date2">
+    
+    <button onclick="calculateTime()">Calculate Difference</button>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+function calculateTime() {
+    const date1 = new Date(document.getElementById("date1").value);
+    const date2 = new Date(document.getElementById("date2").value);
+    
+    if (!date1.getTime() || !date2.getTime()) {
+        document.getElementById("result").innerHTML = "❌ Please select both dates!";
+        return;
+    }
+    
+    const diffMs = Math.abs(date2 - date1);
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const diffWeeks = Math.floor(diffDays / 7);
+    const diffMonths = Math.floor(diffDays / 30.44); // approximate
+    const diffYears = Math.floor(diffMonths / 12);
+
+    document.getElementById("result").innerHTML = 
+        `<b>Hours:</b> ${diffHours} hrs<br>
+        <b>Days:</b> ${diffDays} days<br>
+        <b>Weeks:</b> ${diffWeeks} weeks<br>
+        <b>Months:</b> ${diffMonths} months<br>
+        <b>Years:</b> ${diffYears} years`;
+}
+</script>
+
+</body>
+</html>
